@@ -10,17 +10,21 @@ bounty "Good Girl, Inspired: A Kitchen Perfumery Recipe".
 
 ## Mechanism
 
-`main.py` holds the recipe text and validates it in-program before writing
-it to `/output/entry.txt`:
+`main.py` builds the recipe text from a structured ingredient table (note,
+grams, role) and validates it in-program before writing it to
+`/output/entry.txt`:
 
 - 1–1000 characters, UTF-8, not only whitespace (the sealed gate);
 - all seven notes named exactly — almond, coffee, tuberose, jasmine sambac,
   tonka bean, cacao, vanilla — each with its gram weight;
-- blend grams sum to 6.0 g, plus 24.0 g perfumer's alcohol = a 30 g batch
-  at 20% fragrance strength;
+- the gram weights are parsed back out of the printed recipe text and
+  summed in-program: oils total 6.0 g, plus 24.0 g perfumer alcohol = a
+  30.0 g batch at 20% fragrance strength, cross-checked against the table
+  so printed weights can never drift from the formula; the 15 g tester
+  halves are likewise parsed and checked (3.0 g + 12.0 g);
 - a curing time in days, a patch-test mention, broken-skin and dilution
-  safety, a worked 15 g small-batch example, six numbered steps, and three
-  failure fixes.
+  safety, a worked 15 g small-batch example, six numbered steps, four
+  failure fixes, and a storage note.
 
 The program is deterministic, standard library only, and uses no network.
 
@@ -29,18 +33,19 @@ The program is deterministic, standard library only, and uses no network.
 Built to meet or beat the quantified-formula benchmark:
 
 - grams per ingredient with a stated total batch size: 7 note weights in a
-  6.0 g oil blend, 24.0 g alcohol, 30 g total (20 gram amounts in the text);
+  6.0 g oil blend, 24.0 g alcohol, 30 g total (21 gram amounts in the text);
 - numbered beginner steps with timing: 6 steps (stir 1 min, stir 1 min,
-  stir 2 min, shake 30 sec, daily shaking for 7 days, paper-strip test);
+  stir 2 min, shake 30s, daily shaking for 7 days, strip-test);
 - maceration/cure time in days: 14–21 days, plus 7 more if harsh;
-- patch-test and allergen safety: 24-hour inner-elbow patch test, stop on
+- patch-test and allergen safety: 24h inner-elbow patch test, stop on
   red/itchy/burning, keep off broken skin and eyes, away from flames,
-  maximum 20% fragrance, vanilla/coffee/tonka bean irritation caution;
+  maximum 20% fragrance, vanilla/coffee/tonka irritation caution;
 - worked small-batch example: 15 g tester by halving all grams
   (3.0 g oils + 12.0 g alcohol);
-- failure fixes: 3 (too sweet, coffee too bitter, florals lost), each with
-  gram adjustments;
-- recipe length: 997 characters (limit 1000), counted and asserted
+- failure fixes: 4 (too sweet, coffee bitter, florals lost, fades fast),
+  each with gram adjustments;
+- storage: dark, cool, sealed; use within 6 months;
+- recipe length: 990 characters (limit 1000), counted and asserted
   in-program.
 
 Note proportions read true to the brief: a bright floral heart (tuberose
@@ -55,5 +60,6 @@ python3 main.py
 ```
 
 This validates the recipe and writes it to `/output/entry.txt`, printing
-the character count, gram-amount count, note checklist, and fix count.
-Running it twice produces byte-identical output.
+the character count, gram-amount count, per-note parsed weights, the
+parsed oil and batch totals, and the fix/storage check. Running it twice
+produces byte-identical output.
